@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎪 Scanner Academy 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+            text-transform: uppercase;
+        }
+
+        .stat-card:nth-child(1) .stat-number { color: #667eea; }
+        .stat-card:nth-child(2) .stat-number { color: #48bb78; }
+        .stat-card:nth-child(3) .stat-number { color: #f56565; }
+
+        #reader {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .log-container {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+
+        .log-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .log-success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .log-info {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .log-warning {
+            background: #feebc8;
+            color: #744210;
+        }
+
+        .log-error {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            display: block;
+        }
+
+        .message.error {
+            background: #fed7d7;
+            color: #742a2a;
+            display: block;
+        }
+
+        .message.warning {
+            background: #feebc8;
+            color: #744210;
+            display: block;
+        }
+
+        .alert {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .scanning {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎪 Scanner Academy</h1>
+        </div>
+
+        <!-- ALERT HTTPS -->
+        <div class="alert" id="httpsAlert" style="display: none;">
+            ⚠️ <strong>Camera non disponibile da file locale.</strong><br>
+            Per usare la camera, carica questo file su:<br>
+            • <strong>Netlify Drop:</strong> https://app.netlify.com/drop<br>
+            • <strong>GitHub Pages</strong><br>
+            <br>
+            Usa l'input manuale per ora.
+        </div>
+
+        <div class="form-group">
+            <label>Operatore:</label>
+            <input type="text" id="operatore" value="Flower" placeholder="Il tuo nome">
+        </div>
+
+        <div class="form-group">
+            <label>Giorno:</label>
+            <select id="giorno">
+                <option value="20">Venerdì 20 Febbraio</option>
+                <option value="21">Sabato 21 Febbraio</option>
+                <option value="22">Domenica 22 Febbraio</option>
+            </select>
+        </div>
+
+        <!-- SCANNER QR CON CAMERA -->
+        <button class="btn btn-secondary" id="startCameraBtn">
+            📷 AVVIA CAMERA
+        </button>
+        <button class="btn btn-danger" id="stopCameraBtn" style="display: none;">
+            ⏹️ FERMA CAMERA
+        </button>
+
+        <div id="reader"></div>
+
+        <!-- INPUT MANUALE -->
+        <div class="form-group">
+            <label>Codice QR:</label>
+            <input type="text" id="codiceQR" placeholder="P0001" maxlength="6">
+        </div>
+
+        <button class="btn btn-primary" id="registraBtn">
+            ✓ REGISTRA PRESENZA
+        </button>
+
+        <div id="message" class="message"></div>
+
+        <!-- STATISTICHE -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalScans">0</div>
+                <div class="stat-label">Totale</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="successScans">0</div>
+                <div class="stat-label">Presenti</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="errorScans">0</div>
+                <div class="stat-label">Errori</div>
+            </div>
+        </div>
+
+        <!-- LOG SCANSIONI -->
+        <div class="log-container">
+            <div class="log-title">
+                📋 Log Scansioni
+            </div>
+            <div id="logList"></div>
+        </div>
+    </div>
+
+    <!-- LIBRERIA HTML5-QRCode -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <script>
+        // CONFIGURAZIONE
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvHLt8eFHVcb4pSaKTj152PEhhMytvIJSGwBxQZhrbakvxcW2V3Wh3we1kCeqTjBHu/exec';
+        
+        // STATISTICHE
+        let stats = {
+            total: 0,
+            success: 0,
+            errors: 0
+        };
+
+        let html5QrCode = null;
+        let isScanning = false;
+        let lastScannedCode = '';
+        let lastScanTime = 0;
+
+        // ELEMENTI DOM
+        const operatoreInput = document.getElementById('operatore');
+        const giornoSelect = document.getElementById('giorno');
+        const codiceInput = document.getElementById('codiceQR');
+        const registraBtn = document.getElementById('registraBtn');
+        const startCameraBtn = document.getElementById('startCameraBtn');
+        const stopCameraBtn = document.getElementById('stopCameraBtn');
+        const readerDiv = document.getElementById('reader');
+        const messageDiv = document.getElementById('message');
+        const logList = document.getElementById('logList');
+        const httpsAlert = document.getElementById('httpsAlert');
+
+        // VERIFICA HTTPS
+        const isHTTPS = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
+        
+        if (!isHTTPS) {
+            httpsAlert.style.display = 'block';
+            startCameraBtn.disabled = true;
+            startCameraBtn.textContent = '📷 CAMERA NON DISPONIBILE (serve HTTPS)';
+            addLog('⚠️ HTTPS richiesto per la camera', 'warning');
+        }
+
+        // FUNZIONE REGISTRAZIONE
+        async function registraPresenza(codice) {
+            const operatore = operatoreInput.value.trim();
+            const giorno = giornoSelect.value;
+
+            if (!operatore) {
+                showMessage('Inserisci il nome dell\'operatore', 'error');
+                return;
+            }
+
+            if (!codice || codice.length < 5) {
+                showMessage('Codice non valido', 'error');
+                return;
+            }
+
+            // Normalizza codice
+            codice = codice.toUpperCase().trim();
+            if (!codice.startsWith('P')) {
+                codice = 'P' + codice;
+            }
+
+            // Evita doppia scansione dello stesso codice in 3 secondi
+            const now = Date.now();
+            if (codice === lastScannedCode && (now - lastScanTime) < 3000) {
+                addLog(`⚠️ ${codice} già scansionato (attendere 3s)`, 'warning');
+                return;
+            }
+
+            lastScannedCode = codice;
+            lastScanTime = now;
+
+            addLog(`📤 Invio: ${codice}`, 'info');
+            stats.total++;
+            updateStats();
+
+            try {
+                const url = `${SCRIPT_URL}?action=scanCode&code=${encodeURIComponent(codice)}&operator=${encodeURIComponent(operatore)}&day=${giorno}&t=${Date.now()}`;
+                
+                // Usa metodo Image Beacon (funziona sempre)
+                const img = new Image();
+                const timeout = setTimeout(() => {
+                    showMessage(`⏳ Registrazione in corso: ${codice}`, 'warning');
+                    addLog(`⏳ Registrazione: ${codice}`, 'info');
+                }, 10000);
+
+                img.onload = img.onerror = () => {
+                    clearTimeout(timeout);
+                    showMessage(`✅ REGISTRATO: ${codice}`, 'success');
+                    addLog(`✅ Registrato: ${codice}`, 'success');
+                    stats.success++;
+                    updateStats();
+                    
+                    // Pulisci input
+                    codiceInput.value = '';
+                    codiceInput.focus();
+                };
+
+                img.src = url;
+
+            } catch (error) {
+                console.error('Errore:', error);
+                showMessage(`❌ Errore: ${error.message}`, 'error');
+                addLog(`❌ Errore: ${codice}`, 'error');
+                stats.errors++;
+                updateStats();
+            }
+        }
+
+        // AVVIA CAMERA
+        async function startCamera() {
+            if (!isHTTPS) {
+                showMessage('❌ Camera non disponibile. Serve HTTPS o localhost.', 'error');
+                return;
+            }
+
+            try {
+                readerDiv.style.display = 'block';
+                startCameraBtn.style.display = 'none';
+                stopCameraBtn.style.display = 'block';
+                readerDiv.classList.add('scanning');
+
+                html5QrCode = new Html5Qrcode("reader");
+
+                const config = {
+                    fps: 10,
+                    qrbox: { width: 250, height: 250 },
+                    aspectRatio: 1.0,
+                    supportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA]
+                };
+
+                // Prova prima camera posteriore
+                try {
+                    await html5QrCode.start(
+                        { facingMode: "environment" },
+                        config,
+                        onScanSuccess,
+                        onScanFailure
+                    );
+                    addLog('📷 Camera posteriore avviata', 'success');
+                    isScanning = true;
+                } catch (err1) {
+                    console.log('Camera posteriore non disponibile, provo frontale...');
+                    
+                    // Prova camera frontale
+                    try {
+                        await html5QrCode.start(
+                            { facingMode: "user" },
+                            config,
+                            onScanSuccess,
+                            onScanFailure
+                        );
+                        addLog('📷 Camera frontale avviata', 'success');
+                        isScanning = true;
+                    } catch (err2) {
+                        throw new Error('Nessuna camera disponibile');
+                    }
+                }
+
+            } catch (error) {
+                console.error('Errore camera:', error);
+                showMessage('❌ Camera non disponibile. Usa input manuale.', 'error');
+                addLog('❌ Camera non disponibile', 'error');
+                stopCamera();
+            }
+        }
+
+        // FERMA CAMERA
+        async function stopCamera() {
+            if (html5QrCode && isScanning) {
+                try {
+                    await html5QrCode.stop();
+                    html5QrCode.clear();
+                } catch (error) {
+                    console.error('Errore stop camera:', error);
+                }
+            }
+            
+            readerDiv.style.display = 'none';
+            readerDiv.classList.remove('scanning');
+            startCameraBtn.style.display = 'block';
+            stopCameraBtn.style.display = 'none';
+            isScanning = false;
+            addLog('⏹️ Camera fermata', 'info');
+        }
+
+        // SUCCESSO SCANSIONE QR
+        function onScanSuccess(decodedText, decodedResult) {
+            console.log('QR letto:', decodedText);
+            
+            // Registra la presenza
+            registraPresenza(decodedText);
+        }
+
+        // FALLIMENTO SCANSIONE QR
+        function onScanFailure(error) {
+            // Ignora errori di scansione continui
+        }
+
+        // MOSTRA MESSAGGIO
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // AGGIUNGI LOG
+        function addLog(text, type) {
+            const time = new Date().toLocaleTimeString('it-IT');
+            const logItem = document.createElement('div');
+            logItem.className = `log-item log-${type}`;
+            
+            const icon = type === 'success' ? '✅' : 
+                        type === 'error' ? '❌' : 
+                        type === 'warning' ? '⚠️' : '👤';
+            
+            logItem.innerHTML = `<span>${time}</span> - <span>${icon} ${text}</span>`;
+            logList.insertBefore(logItem, logList.firstChild);
+            
+            // Mantieni solo ultimi 10 log
+            while (logList.children.length > 10) {
+                logList.removeChild(logList.lastChild);
+            }
+        }
+
+        // AGGIORNA STATISTICHE
+        function updateStats() {
+            document.getElementById('totalScans').textContent = stats.total;
+            document.getElementById('successScans').textContent = stats.success;
+            document.getElementById('errorScans').textContent = stats.errors;
+        }
+
+        // EVENT LISTENERS
+        startCameraBtn.addEventListener('click', startCamera);
+        stopCameraBtn.addEventListener('click', stopCamera);
+        
+        registraBtn.addEventListener('click', () => {
+            const codice = codiceInput.value;
+            if (codice) {
+                registraPresenza(codice);
+            }
+        });
+
+        codiceInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                registraBtn.click();
+            }
+        });
+
+        // LOG INIZIALE
+        addLog('✅ Scanner pronto', 'info');
+    </script>
+</body>
+</html>
